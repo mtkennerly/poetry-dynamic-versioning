@@ -163,6 +163,7 @@ class _ProjectState:
 class _State:
     def __init__(self) -> None:
         self.patched_core_poetry_create = False
+        self.registered_atexit = False
         self.cli_mode = False
         self.projects = {}  # type: MutableMapping[str, _ProjectState]
 

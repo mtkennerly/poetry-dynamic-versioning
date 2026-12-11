@@ -1,3 +1,10 @@
+## Unreleased
+
+* Fixed:
+  * `pyproject.toml` could remain modified if Poetry or another plugin
+    exited with `SystemExit` before the plugin reverted the changes.
+    The plugin now also reverts changes via `atexit`.
+
 ## v1.10.1 (2026-10-14)
 
 * Fixed:

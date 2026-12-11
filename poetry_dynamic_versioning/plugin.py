@@ -3,6 +3,7 @@ __all__ = [
     "DynamicVersioningPlugin",
 ]
 
+import atexit
 import functools
 import os
 
@@ -34,6 +35,15 @@ from poetry_dynamic_versioning import (
 
 _COMMAND_ENV = "POETRY_DYNAMIC_VERSIONING_COMMANDS"
 _COMMAND_NO_IO_ENV = "POETRY_DYNAMIC_VERSIONING_COMMANDS_NO_IO"
+
+
+def _revert_at_exit() -> None:
+    """
+    Safety net for when Poetry or another plugin exits via `SystemExit`
+    without dispatching the events that normally trigger a revert.
+    """
+    if not _state.cli_mode:
+        _revert_version()
 
 
 def _patch_dependency_versions(io: bool) -> None:
@@ -186,6 +196,10 @@ class DynamicVersioningPlugin(ApplicationPlugin):
 
         _apply_version_via_plugin(poetry_instance, io=io)
         _patch_dependency_versions(io)
+
+        if io and not _state.registered_atexit:
+            atexit.register(_revert_at_exit)
+            _state.registered_atexit = True
 
     def _revert_version(self, event: ConsoleCommandEvent, kind: str, dispatcher: EventDispatcher) -> None:
         if not _should_apply(event.command.name):
