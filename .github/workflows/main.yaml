@@ -52,7 +52,7 @@ jobs:
         run: |
           rm poetry.lock
       - run: |
-          pip install pipx
+          pip install "pipx<1.19.3"
           pipx install poetry==${{ matrix.poetry-version }}
           pipx install invoke
 
@@ -95,7 +95,7 @@ jobs:
         run: |
           rm poetry.lock
       - run: |
-          pip install pipx
+          pip install "pipx<1.19.3"
           pipx install poetry==${{ matrix.poetry-version }}
           pipx install invoke
 
@@ -125,7 +125,7 @@ jobs:
       - run: |
           echo "USE_PEP621=1" >> $GITHUB_ENV
       - run: |
-          pip install pipx
+          pip install "pipx<1.19.3"
           pipx install ${{ matrix.poetry-version }}
           pipx install invoke
 
