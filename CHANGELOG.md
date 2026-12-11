@@ -1,4 +1,4 @@
-## Unreleased
+## v1.10.2 (2026-12-11)
 
 * Fixed:
   * `pyproject.toml` could remain modified if Poetry or another plugin
